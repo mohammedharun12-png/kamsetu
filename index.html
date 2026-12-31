@@ -98,31 +98,34 @@ input.ok{border-color:#3ecf6e;padding-right:44px;background-image:url("data:imag
 #bar.show{transform:none;visibility:visible}#bar a{flex:1;max-width:240px;justify-content:center;min-height:48px;padding:8px 16px}
 #bar.show~#toasts{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 #choose{margin-bottom:24px}#choose button{margin:0 8px 8px 0}
+section:has(#car:empty){display:none}
+.off{display:none!important}body[data-page=join] #bar,body[data-page=post] #bar{display:none}
+body:not([data-page=home])>section:not(.off){padding-top:144px;min-height:100vh;align-content:start}
 </style></head><body>
-<div id="bg"></div><div id="slow"></div>
-<nav class="g"><b>KamSetu</b><div><a href="#jobs">Jobs</a><a href="#post">Post a job</a><a href="#join" id="acct">Log in / Register</a><button class="txt" id="theme" style="margin-left:24px">Theme</button></div></nav>
+<div id="bg"></div>
+<nav class="g"><b>KamSetu</b><div><a href="#jobs">Jobs</a><a href="#workers">Find a worker</a><a href="#post">Post a job</a><a href="#join" id="acct">Log in / Register</a><select id="lang" aria-label="Language" style="width:auto;margin:0 0 0 16px"><option value="0">English</option><option value="1">ಕನ್ನಡ</option><option value="2">हिन्दी</option></select><button class="txt" id="theme" style="margin-left:24px">Theme</button></div></nav>
 <header class="g"><h1 id="h">Find daily work near you.</h1>
 <p>See local jobs that match your skill, with the day’s wage shown up front.</p>
 <form id="hs"><input aria-label="Area or skill" placeholder="Your area or skill"><button class="txt">Search</button></form>
 <a class="btn" href="#jobs">Find work <i aria-hidden="true">→</i></a>
-<div id="art" role="img" aria-label="Fan of sample job cards"><canvas id="still"></canvas></div></header>
+</header>
 <div class="g"><div class="wide ph"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/India_-_Painting_a_staircase_-_0063.jpg?width=800" alt="" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption class="s">Photo: <a href="https://commons.wikimedia.org/wiki/File:India_-_Painting_a_staircase_-_0063.jpg">Jorge Royan, CC BY-SA 3.0</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Women_at_work,_Gujarat_(cropped).jpg?width=800" alt="" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption class="s">Photo: <a href="https://commons.wikimedia.org/wiki/File:Women_at_work,_Gujarat_(cropped).jpg">Yann Forget, CC BY-SA 3.0</a></figcaption></figure></div></div>
 <section class="g"><h2>Popular work</h2><div class="cats"><button type="button" data-cat="Construction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6"/></svg>Construction</button><button type="button" data-cat="Painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v6H4zM17 7h3v6h-9v3M9 16h4v5H9z"/></svg>Painting</button><button type="button" data-cat="Electrical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Electrical</button><button type="button" data-cat="Plumbing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10a4 4 0 0 1 4 4v3M8 3v6M15 17h6v4h-6z"/></svg>Plumbing</button><button type="button" data-cat="Gardening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11C6 11 4 7 4 4c5 0 8 3 8 7zM12 13c0-4 3-6 8-6 0 4-3 7-8 6"/></svg>Gardening</button><button type="button" data-cat="Loading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Loading</button></div></section>
 <section id="how"><div class="g"><h2 style="grid-column:1/-1">How KamSetu works</h2><div id="steps">
-<div class="on"><h2>Register your skill</h2><p>Add your name, skill and area.</p></div>
+<div class="on"><h2>Register</h2><p>Add your name and area. Add skills later in your worker profile.</p></div>
 <div><h2>Pick a job</h2><p>Compare the place and daily wage, then apply.</p></div>
 <div><h2>Go to work</h2><p>The employer sees your number and contacts you.</p></div></div></div></section>
-<section id="workers" class="g" hidden><h2>Find a worker</h2><p>Search for the work you need, like plumber or painter.</p><div><label for="wq">Work or area</label><input id="wq"></div><ul class="wide" id="wl" style="display:grid;gap:16px"></ul></section>
-<section id="jobs" class="g"><h2>Jobs near you</h2><p class="s"><span class="od" id="od" role="status"></span> jobs listed. <span id="src">Sample listings, saved only on this device.</span></p>
-<div><label for="q">Search by skill or area</label><input id="q"></div><div class="wide" id="filters"><select id="fc" aria-label="Category"><option value="">All categories</option><option>Construction</option><option>Painting</option><option>Electrical</option><option>Plumbing</option><option>Gardening</option><option>Loading</option><option>Other</option></select><input id="fw" type="number" min="0" aria-label="Minimum daily wage" placeholder="Minimum ₹ a day"><select id="fv" aria-label="My dashboard view"><option value="">All jobs</option><option value="applied">My applications</option><option value="saved">Saved jobs</option><option value="mine">My listings and applicants</option></select></div><ul class="wide" id="list"></ul><button class="txt" id="more" hidden>Show more</button><div id="none" hidden><p>No jobs to show. Search another skill or area, or <a href="#post">post a job</a>.</p><button class="txt" id="clear">Clear search</button></div></section>
+<section id="workers" class="g" hidden><h2>Find a worker</h2><p>Search for the work you need, like plumber or painter.</p><div><label for="wc">Category</label><select id="wc"><option value="">All categories</option><option value="Construction">Construction</option><option value="Painting">Painting</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Gardening">Gardening</option><option value="Loading">Loading</option></select><label for="wq">Skill</label><input id="wq"><label for="wa">Location</label><input id="wa"></div><ul class="wide" id="wl" style="display:grid;gap:16px"></ul></section>
+<section id="jobs" class="g"><h2>Jobs near you</h2><p class="s"><span class="od" id="od" role="status"></span> jobs listed. <span id="src"></span></p>
+<div><label for="q">Search by skill or area</label><input id="q"></div><div class="wide" id="filters"><select id="fc" aria-label="Category"><option value="">All categories</option><option value="Construction">Construction</option><option value="Painting">Painting</option><option value="Electrical">Electrical</option><option value="Plumbing">Plumbing</option><option value="Gardening">Gardening</option><option value="Loading">Loading</option><option value="Other">Other</option></select><input id="fw" type="number" min="0" aria-label="Minimum daily wage" placeholder="Minimum ₹ a day"><select id="fv" aria-label="My dashboard view"><option value="">All jobs</option><option value="applied">My applications</option><option value="saved">Saved jobs</option><option value="mine">My listings and applicants</option></select></div><ul class="wide" id="list"></ul><button class="txt" id="more" hidden>Show more</button><div id="none" hidden><p>No jobs to show. Search another skill or area, or <a href="#post">post a job</a>.</p><button class="txt" id="clear">Clear search</button></div></section>
 <section class="g" aria-label="Featured jobs"><div class="wide c"><div id="car"></div><button class="txt" data-d="-1">Previous</button> <button class="txt" data-d="1">Next</button></div></section>
 <section class="g"><h2>Why KamSetu</h2><div class="four"><article><h3>Wage shown first</h3><p>See the daily pay before you apply.</p></article><article><h3>Private addresses</h3><p>Only the worker who applies sees the full address.</p></article><article><h3>Ratings after work</h3><p>Employers rate finished jobs.</p></article><article><h3>Local matching</h3><p>Jobs that fit your skill and distance come first.</p></article></div></section>
 <section class="g"><h2>Need workers?</h2><p>Post your job and find local help.</p><a class="btn" href="#post">Post a job</a></section>
 <section id="post" class="g"><h2>Post a job</h2><form id="pf"><label>Work needed<input name="t" maxlength="60" required></label><label>Area<input name="a" maxlength="60" required></label><label>Daily wage (₹)<input name="w" type="number" min="1" max="10000" required></label><button class="txt">Post job</button></form></section>
-<section id="join" class="g"><h2>Register as a worker</h2><button class="fan" type="button" aria-expanded="false" aria-label="Sample workers: Ravi, Asha, Imran, Meena"><b style="--i:0">RA</b><b style="--i:1">AS</b><b style="--i:2">IM</b><b style="--i:3">ME</b></button><div><p class="s" id="msg" role="status">Demo worker: 9876543210. Demo employer: 9123456780. PIN for both: 123456. Register as a worker to appear in "Find a worker" with your name, skill, area and number.</p>
+<section id="join" class="g"><h2>Your account</h2><div><p class="s" id="msg" role="status"></p>
 <form id="auth"><label>Mobile number (10 digits)<input name="m" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" required></label><label>6-digit PIN<input name="pin" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
 <button class="txt" value="login">Log in</button> <button class="txt" type="button" id="new" style="margin-left:24px">New here? Register</button></form>
-<form id="jf" hidden><label>Mobile number (10 digits)<input name="m" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></label><label>Choose a 6-digit PIN<input name="pin" type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><label>I am a<select name="role"><option value="worker">Worker</option><option value="employer">Employer</option></select></label><label>Name<input name="name" maxlength="60" required></label><label>Skill<input name="skill" maxlength="60" required></label><label>Area<input name="area" maxlength="60" required></label><button class="txt">Register</button> <button class="txt" type="button" id="back" style="margin-left:24px">I have an account</button></form>
+<form id="jf" hidden><label>Mobile number (10 digits)<input name="m" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></label><label>Choose a 6-digit PIN<input name="pin" type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><label>Name<input name="name" maxlength="60" required></label><label>Area<input name="area" maxlength="60" required></label><label id="ol" hidden>OTP sent to your mobile<input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button class="txt">Register</button> <button class="txt" type="button" id="back" style="margin-left:24px">I have an account</button></form>
 <div id="sk" hidden aria-hidden="true"><div class="sk"></div><div class="sk"></div></div><div id="me" hidden><p id="who"></p><button class="txt" id="out">Log out</button> <button class="txt" id="forget" style="margin-left:24px">Remove my details</button></div></div></section>
 <footer class="g"><b>KamSetu</b><p>Work connects opportunities.</p><p class="s"><a href="#jobs">Find work</a> · <a href="#post">Hire</a> · <a href="#join">Account</a></p></footer>
 <div id="toasts" role="status"></div>
@@ -132,7 +135,7 @@ const $=s=>document.querySelector(s),R=matchMedia('(prefers-reduced-motion:reduc
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch(e){return d}},save=(k,v)=>{localStorage[k]=JSON.stringify(v)};
 const txt=v=>typeof v=='string'&&v.trim().length>0&&v.length<=60;
 const ok=j=>!!j&&txt(j.t)&&txt(j.a)&&Number.isInteger(+j.w)&&+j.w>=1&&+j.w<=10000;
-const stored=load('jobs',null);let jobs=Array.isArray(stored)?stored.filter(ok):[{t:'Mason',a:'Jayanagar',w:900},{t:'Painter',a:'Whitefield',w:850},{t:'Electrician helper',a:'Hebbal',w:700},{t:'Gardener',a:'Indiranagar',w:600},{t:'Loader',a:'Peenya',w:650}];
+let jobs=[];
 function act(b,fn){if(b.getAttribute('aria-busy')=='true')return;const o=b.textContent;b.setAttribute('aria-busy',true);b.textContent='Saving…';
 setTimeout(()=>{try{fn();b.innerHTML=CK+' Done';toast(o=='Apply'?'Saved on this device. Not sent to an employer.':'Saved on this device')}catch(e){b.textContent='Failed. Try again'}b.setAttribute('aria-busy',false);setTimeout(()=>b.textContent=o,2000)},600)}
 const CK='<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>';
@@ -159,95 +162,53 @@ $('#none').hidden=!!L.children.length;$('#clear').hidden=!q;odo(jobs.length);at=
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{at=jobs.length?(at+ +b.dataset.d+jobs.length)%jobs.length:0;car()});
 let wait_q;$('#q').oninput=()=>{clearTimeout(wait_q);wait_q=setTimeout(()=>{shown=10;draw()},250)};$('#more').onclick=()=>{shown+=10;draw()};$('#clear').onclick=()=>{$('#q').value='';draw()};draw();
 for(const [id,fn] of [['pf',d=>{if(!ok(d))throw new Error('invalid');const n=[d,...jobs];save('jobs',n);jobs=n;draw()}]])$('#'+id).onsubmit=e=>{e.preventDefault();const f=e.target;act(f.querySelector('button'),()=>{fn(Object.fromEntries(new FormData(f)));f.reset()})};
-if(!R){const h=$('#h'),t=h.textContent;h.setAttribute('aria-label',t);let i=0;h.textContent='';t.split(' ').forEach((w,n)=>{if(n)h.append(' ');const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden',true);for(const c of w){const l=document.createElement('span');l.className='l';l.textContent=c;l.style.animationDelay=i++*30+'ms';s.append(l)}h.append(s)});
-[$('header p'),$('header .btn')].forEach((e,n)=>{e.classList.add('later');e.style.animationDelay=750+n*100+'ms'});
-setTimeout(()=>document.querySelectorAll('.later').forEach(e=>e.classList.remove('later')),1300)}
-// cards: swap these for your own screenshots, e.g. IMAGES=['work/a.webp']
-const IMAGES=[];
-const face=(j)=>{const c=document.createElement('canvas');c.width=360;c.height=480;const x=c.getContext('2d');x.fillStyle='#26372a';x.beginPath();x.roundRect?x.roundRect(0,0,360,480,32):x.rect(0,0,360,480);x.fill();x.strokeStyle='#fff8';x.lineWidth=3;x.stroke();x.fillStyle='#fff';x.font='700 40px sans-serif';x.fillText(j.t.split(' ')[0],32,80);x.font='28px sans-serif';x.fillText(j.a,32,128);x.fillText('₹'+j.w+' a day',32,440);return c};
-const faces=jobs.slice(0,4).map(face);
-function still(){const c=$('#still'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,x=c.getContext('2d'),s=Math.min(w/700,h/640);faces.forEach((f,i)=>{x.save();x.translate(w/2+(i-1.5)*110*s,h/2);x.rotate((i-1.5)*.14);x.drawImage(f,-180*s,-240*s,360*s,480*s);x.restore()})}
-still();
-function three(){const T=THREE,box=$('#art');let r;try{r=new T.WebGLRenderer({alpha:true,antialias:true})}catch(e){return}
-r.setPixelRatio(Math.min(devicePixelRatio,2));const sc=new T.Scene,cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.z=9;
-sc.add(new T.AmbientLight(0xffffff,.8));const d=new T.DirectionalLight(0xffffff,.9);d.position.set(3,4,5);sc.add(d);
-const s=new T.Shape,a=1.05,b=1.4,q=.18;s.moveTo(-a+q,-b);s.lineTo(a-q,-b);s.quadraticCurveTo(a,-b,a,-b+q);s.lineTo(a,b-q);s.quadraticCurveTo(a,b,a-q,b);s.lineTo(-a+q,b);s.quadraticCurveTo(-a,b,-a,b-q);s.lineTo(-a,-b+q);s.quadraticCurveTo(-a,-b,-a+q,-b);
-const geo=new T.ExtrudeGeometry(s,{depth:.08,bevelSize:.02,bevelThickness:.02}),fan=new T.Group;
-faces.forEach((f,i)=>{const g=new T.Group,tex=IMAGES[i]?new T.TextureLoader().load(IMAGES[i]):new T.CanvasTexture(f);g.add(new T.Mesh(geo,new T.MeshPhysicalMaterial({color:0xfff4dc,transparent:true,opacity:.22,roughness:.1,clearcoat:1})));const p=new T.Mesh(new T.PlaneGeometry(2,2.67),new T.MeshStandardMaterial({map:tex,transparent:true,opacity:.92}));p.position.z=.12;g.add(p);g.add(new T.LineSegments(new T.EdgesGeometry(geo,30),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35})));g.position.set((i-1.5)*.8,-Math.abs(i-1.5)*.12,i*.25);g.rotation.z=(1.5-i)*.12;fan.add(g)});
-sc.add(fan);box.replaceChildren(r.domElement);
-const size=()=>{r.setSize(box.clientWidth,box.clientHeight,false);cam.aspect=box.clientWidth/box.clientHeight;cam.position.z=Math.max(9,9/cam.aspect);cam.updateProjectionMatrix()};size();addEventListener('resize',size);
-let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(box);
-r.setAnimationLoop(t=>{if(on){fan.rotation.y=Math.sin(t/2500)*.18;r.render(sc,cam)}})}
-if(!R)addEventListener('load',()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.integrity='sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';s.crossOrigin='anonymous';s.onload=three;document.head.append(s)});
 const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b},D=[16,24,18],Li=[245,245,236],st=[...$('#steps').children];
 let wait=false;function frame(){wait=false;const y=scrollY,p=0;$('#bg').style.opacity=p;
 const l=lum(D.map((v,i)=>v+(Li[i]-v)*p)),c=document.documentElement.classList;c.toggle('lit',l>.179);c.toggle('mid',p>.02&&p<.98);
-if(R)return;$('#slow').style.transform=`translateY(${-y*.08}px)`;$('#art').style.transform=`translateY(${-Math.min(y,innerHeight)*.25}px)`;
-const h=$('#how'),k=Math.max(0,Math.min(.99,(y-h.offsetTop)/(h.offsetHeight-innerHeight)));st.forEach((e,i)=>e.classList.toggle('on',i==Math.floor(k*3)))}
-addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',()=>{still();frame()});frame();
+if(R)return;const h=$('#how'),k=Math.max(0,Math.min(.99,(y-h.offsetTop)/(h.offsetHeight-innerHeight)));st.forEach((e,i)=>e.classList.toggle('on',i==Math.floor(k*3)))}
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',()=>{frame()});frame();
 if(['localhost','127.0.0.1',''].includes(location.hostname)){const g=$('#grid');g.innerHTML='<b></b>'.repeat(12);addEventListener('keydown',e=>{if(e.key.toLowerCase()=='g'&&!/INPUT/.test(e.target.tagName)){g.hidden=!g.hidden;[...g.children].forEach((b,i)=>b.hidden=innerWidth<=700&&i>3)}})}
 
-// Demo mode: no server. Everything stays in this browser.
-let token=null;try{token=sessionStorage.token||null}catch(e){}
-let fails=0;
-const W='9876543210',B='9123456780';
-const seed=()=>({users:{[W]:{pin:'123456',role:'worker',name:'Ravi (demo)',skill:'Painter',area:'Whitefield',done:3,rating:4.7},[B]:{pin:'123456',role:'employer',name:'Asha Builders (demo)',skill:'Hiring',area:'Jayanagar'}},
-jobs:[['Mason','Jayanagar',900,'Construction','Repair a compound wall. One day.',2],['Painter','Whitefield',850,'Painting','Paint two rooms. Paint is provided.',1],['Electrician helper','Hebbal',700,'Electrical','Help with wiring in a new shop.',8],['Plumber','Koramangala',800,'Plumbing','Fix a leaking kitchen line.',5],['Gardener','Indiranagar',600,'Gardening','Trim hedges and clear weeds.',6],['Loader','Peenya',650,'Loading','Unload cartons from a truck.',12]].map(([t,a,w,category,description,km],i)=>({id:'d'+i,t,a,w,category,description,km,owner:B,address:'Demo address, '+a,posted:Date.now()-i*864e5,by:i==0?W:null,stars:0}))});
-let db=load('demo',null)||seed();
-const keepDb=()=>{try{save('demo',db)}catch(e){}dispatchEvent(new Event('db'))};
-async function api(fn,body){const me=db.users[token],p=body.p||{};
-if(fn=='login_worker'){const u=db.users[body.p_mobile];return u&&u.pin==body.p_pin?{token:body.p_mobile}:{error:'wrong'}}
-if(fn=='register_worker'){const m=body.p_mobile;if(db.users[m])return{error:'exists'};db.users[m]={pin:body.p_pin,role:'worker',name:body.p_name,skill:body.p_skill,area:body.p_area};keepDb();return{token:m}}
-if(fn=='set_role'){db.users[body.p_token].role=body.p_role;keepDb();return{}}
-if(fn=='my_profile')return me?{...me,pin:undefined}:null;
-if(fn=='end_session'){if(body.p_delete){delete db.users[token];db.jobs=db.jobs.filter(j=>j.owner!=token);db.jobs.forEach(j=>{if(j.by==token)j.by=null});keepDb()}return{}}
-if(fn=='match_jobs')return db.jobs.map(j=>({id:j.id,km:j.km,match:!!me&&j.t.toLowerCase().includes(me.skill.toLowerCase())}));
-const act=body.p_action;
-if(act=='list'){await new Promise(r=>setTimeout(r,500));return db.jobs.map(j=>{const mine=!!me&&j.owner==token,applied=!!me&&j.by==token,u=db.users[j.by];return{id:j.id,t:j.t,a:j.a,w:j.w,category:j.category,description:j.description,posted:j.posted,km:j.km,stars:j.stars,mine,applied,open:!j.by,employer:db.users[j.owner]?.name,address:mine||applied?j.address:undefined,contact:applied?j.owner:undefined,worker:mine&&u?{name:u.name,skill:u.skill,mobile:j.by,rating:u.rating,photo:u.photo}:undefined}})}
-if(!me)return{error:'login'};
-const j=db.jobs.find(x=>x.id==p.id);
-if(act=='save'){me.skill=p.skill;if(p.photo)me.photo=p.photo}
-else if(act=='post'){if(me.role!='employer')return{error:'role'};db.jobs.unshift({id:'n'+Date.now(),t:p.t,a:p.a,w:+p.w,category:p.category,description:p.description,address:p.address,owner:token,posted:Date.now(),by:null,stars:0})}
-else if(!j)return{error:'invalid'};
-else if(act=='apply'){if(me.role!='worker')return{error:'role'};if(j.by)return{error:'invalid'};j.by=token}
-else if(j.owner!=token)return{error:'role'};
-else if(act=='delete')db.jobs=db.jobs.filter(x=>x!==j);
-else if(act=='edit')Object.assign(j,{t:p.t,a:p.a,w:+p.w,category:p.category,description:p.description,address:p.address});
-else if(act=='rate')j.stars=p.stars;
-keepDb();return{}}
+// Database (Supabase)
+const URL_='https://gcloumkyskoximgrscxi.supabase.co',KEY='sb_publishable_3P7LFmeV7iSxb1vO1hVQJg_K8sm-Td2';
+let token=null,jwt=null;try{token=sessionStorage.token||null}catch(e){}
+async function req(path,body){const h={apikey:KEY,'Content-Type':'application/json'};if(jwt)h.Authorization='Bearer '+jwt;
+const r=await fetch(URL_+path,{method:'POST',headers:h,body:JSON.stringify(body)}),t=await r.text(),d=t?JSON.parse(t):{};if(!r.ok)throw new Error(d.msg||d.message||r.status);return d}
+let api=(fn,body)=>req('/rest/v1/rpc/'+fn,body);
 const say=m=>$('#msg').textContent=m,view=id=>['auth','jf','me','sk'].forEach(i=>{const e=$('#'+i);e.hidden=i!=id;if(i==id&&!R)e.animate([{opacity:0},{opacity:1}],200)});
 const setToken=t=>{token=t;try{t?sessionStorage.token=t:delete sessionStorage.token}catch(e){}};
-const WHY={exists:'This number is already registered. Please log in.',wrong:'Wrong mobile number or PIN.',locked:'Too many wrong PINs. Try again in 15 minutes.',invalid:'Check your details and try again.',slow:'Too many attempts. Please try later.'};
+const WHY={exists:'This number is already registered. Please log in.',wrong:'Wrong mobile number or PIN.',locked:'Too many wrong PINs. Try again in 15 minutes.',invalid:'Check your details and try again.',slow:'Too many attempts. Please try later.',otp:'Please verify the OTP.'};
 let busy=false;const run=async fn=>{if(busy)return;busy=true;say('Please wait…');try{await fn()}catch(e){if(!$('#sk').hidden)view('auth');say('Could not reach the server. Try again.')}busy=false};
-async function profile(note){view('sk');const w=await api('my_profile',{p_token:token});if(!w){setToken(null);view('auth');return say('Please log in.')}view('me');$('#who').textContent=`${w.name}, ${w.skill}, ${w.area}`;say(note)}
+async function profile(note){view('sk');const w=await api('my_profile',{p_token:token});if(!w){setToken(null);view('auth');return say('Please log in.')}view('me');$('#who').textContent=`${w.name}, ${w.area}`;say(note)}
 async function enter(form,fn,body,note){const d=await api(fn,body);if(d.error){if(d.error=='exists')view('auth');return say(WHY[d.error])}setToken(d.token);form.reset();await profile(note)}
 $('#auth').onsubmit=e=>{e.preventDefault();const f=e.target;run(()=>enter(f,'login_worker',{p_mobile:f.m.value,p_pin:f.pin.value},'You are logged in.'))};
-$('#jf').onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));run(()=>enter(f,'register_worker',{p_mobile:v.m,p_pin:v.pin,p_name:v.name,p_skill:v.skill,p_area:v.area},'Registration complete.'))};
+let sent='';
+$('#jf').onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));run(async()=>{
+if(await api('otp_on',{})===true){if(sent!=v.m){try{await req('/auth/v1/otp',{phone:'+91'+v.m})}catch(x){return say('Could not send OTP. Try again.')}sent=v.m;$('#ol').hidden=false;return say('Enter the OTP and press Register.')}
+try{jwt=(await req('/auth/v1/verify',{type:'sms',phone:'+91'+v.m,token:v.otp.trim()})).access_token}catch(x){return say('Wrong or expired OTP.')}}
+await enter(f,'register_worker',{p_mobile:v.m,p_pin:v.pin,p_name:v.name,p_skill:'-',p_area:v.area},'Registration complete.');jwt=null;sent='';$('#ol').hidden=true})};
 $('#new').onclick=()=>{view('jf');say('One account per mobile number.')};
 $('#back').onclick=()=>{view('auth');say('Log in with your mobile number and PIN.')};
 const end=(del,note)=>run(async()=>{await api('end_session',{p_token:token,p_delete:del});setToken(null);view('auth');say(note)});
 $('#out').onclick=()=>end(false,'Logged out.');
 $('#forget').onclick=()=>end(true,'Your account was deleted.');
-if(token)run(()=>profile('You are logged in.'));
-$('.fan').onclick=e=>{const f=e.currentTarget;f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')!='true')};
-const head=$('#jobs h2');new IntersectionObserver((es,ob)=>{if(!es[0].isIntersecting)return;ob.disconnect();if(R)return;const t=head.textContent;head.setAttribute('aria-label',t);let n=0;const id=setInterval(()=>{n+=.5;head.textContent=[...t].map((c,i)=>i<n||c==' '?c:'ABCDEFGHKMNPRSTXZ'[Math.random()*17|0]).join('');if(n>=t.length)clearInterval(id)},35)}).observe(head);
 $('#theme').onclick=e=>{const flip=()=>{for(let i=0;i<3;i++)[D[i],Li[i]]=[Li[i],D[i]];const r=document.documentElement.style;r.setProperty('--dark',`rgb(${D})`);r.setProperty('--light',`rgb(${Li})`);frame()};
 if(R||!document.startViewTransition)return flip();const x=e.clientX,y=e.clientY;document.startViewTransition(flip).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(150% at ${x}px ${y}px)`]},{duration:500,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))};
 </script>
 <script>
-let live=false,me=null;
+let live=false,showProfile=false;
 const E=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const call=(a,p)=>api('jobs_api',{p_token:token,p_action:a,p:p||{}});
 async function sync(){try{const l=await call('list');if(!Array.isArray(l))return;if(token)try{const m=await api('match_jobs',{p_token:token});if(Array.isArray(m)){const by=Object.fromEntries(m.map(x=>[x.id,x]));l.forEach(j=>Object.assign(j,by[j.id]));l.sort((a,b)=>(b.match?1:0)-(a.match?1:0)||(a.km??1e9)-(b.km??1e9))}}catch(e){}
-live=true;jobs=l;$('#src').textContent='Demo listings, saved only in this browser.';draw()}catch(e){fails=0}}
+live=true;jobs=l;$('#src').textContent='';draw()}catch(e){}}
 async function send(a,p,ok,before){try{const d=await call(a,p);toast(d.error?(d.error=='login'?'Please log in first.':'Could not do that.'):ok);if(!d.error&&before)await before();await sync();return !d.error}catch(e){toast('Could not reach the server.')}}
 function locate(form){const b=E('button','Use my location','txt');b.type='button';b.onclick=()=>{if(!navigator.geolocation)return toast('Could not get location. Type the address.');navigator.geolocation.getCurrentPosition(async({coords:c})=>{form.dataset.lat=c.latitude;form.dataset.lng=c.longitude;toast('Location added');const f=form.elements.address||form.elements.area;
 try{const d=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${c.latitude}&lon=${c.longitude}`)).json();if(d.display_name&&!f.value)f.value=d.display_name.slice(0,f.maxLength)}catch(e){}},()=>toast('Could not get location. Type the address.'))};return b}
 const pf=$('#pf'),lab=E('label','Full address (shown only to the worker who applies)'),ad=E('input');ad.name='address';ad.maxLength=250;lab.append(ad);pf.insertBefore(lab,pf.querySelector('button'));pf.append(' ',locate(pf));
-const offline=pf.onsubmit;pf.onsubmit=async e=>{e.preventDefault();if(!live)return offline(e);if(!ad.value.trim())return toast('Could not post. Add the address.');if(await send('post',{...Object.fromEntries(new FormData(pf)),lat:pf.dataset.lat,lng:pf.dataset.lng},'Job posted')){pf.reset();delete pf.dataset.lat;delete pf.dataset.lng}};
+const offline=pf.onsubmit;pf.onsubmit=async e=>{e.preventDefault();if(!live)return toast('Could not reach the server.');if(!ad.value.trim())return toast('Could not post. Add the address.');if(await send('post',{...Object.fromEntries(new FormData(pf)),lat:pf.dataset.lat,lng:pf.dataset.lng},'Job posted')){pf.reset();delete pf.dataset.lat;delete pf.dataset.lng}};
 const drawBase=draw;draw=()=>{drawBase();if(!live)return;const q=$('#q').value.toLowerCase();
 jobs.filter(j=>(j.t+' '+j.a).toLowerCase().includes(q)).slice(0,shown).forEach((j,i)=>{const li=$('#list').children[i],[apply]=[...li.querySelectorAll('button.txt:not(.del)')],del=li.querySelector('.del');
-del.hidden=!j.mine;apply.hidden=j.mine||j.applied;apply.onclick=()=>send('apply',{id:j.id},'Demo: application saved in this browser.');
+del.hidden=!j.mine;apply.hidden=j.mine||j.applied;apply.onclick=()=>send('apply',{id:j.id},'Application sent');
 const info=E('small');if(j.match||j.km!=null)info.append([j.match?'Matches your skill':'',j.km!=null?(j.km<1?'Under 1 km away':'About '+j.km+' km away'):''].filter(Boolean).join(' · ')+' ');if(j.address){info.append(j.address+' ');if(j.lat!=null){const m=E('a','Open map');m.href=`https://www.openstreetmap.org/?mlat=${+j.lat}&mlon=${+j.lng}#map=17/${+j.lat}/${+j.lng}`;m.target='_blank';m.rel='noopener';info.append(m)}}
 if(j.contact)info.append(` Employer: ${j.contact}`);
 if(j.worker){const w=j.worker;if(w.photo){const im=E('img','','av');im.src=w.photo;im.alt='';info.append(E('br'),im)}info.append(E('br'),`${w.name}, ${w.skill}, ${w.mobile}. Rating: ${w.rating||'new'}`)}
@@ -257,13 +218,13 @@ li.append(info)})};
 const removeBase=remove;remove=(j,li)=>{if(!live)return removeBase(j,li);if(!j.mine)return;send('delete',{id:j.id},'Job deleted')};
 const profileBase=profile;profile=async note=>{await profileBase(note);if(!token)return;const w=await api('my_profile',{p_token:token});if(!w)return;const box=$('#who');
 box.textContent=`${w.name}, ${w.area}. Rating: ${w.rating||'new'} (${w.done||0} rated jobs)`;
-let f=$('#prof');if(f)f.remove();f=E('form');f.id='prof';if(w.photo){const im=E('img','','av');im.src=w.photo;im.alt='Your photo';f.append(im)}
-const l1=E('label','Profile photo'),file=E('input');file.type='file';file.accept='image/*';l1.append(file);const l2=E('label','Jobs you can do'),sk=E('input');sk.name='skill';sk.maxLength=60;sk.value=w.skill;sk.required=true;l2.append(sk);const area=E('input');area.name='area';area.type='hidden';area.maxLength=60;area.value=w.area;
-f.append(l1,l2,area,locate(f),' ',E('button','Save profile','txt'));box.after(f);
-f.onsubmit=async e=>{e.preventDefault();const p={skill:sk.value,lat:f.dataset.lat,lng:f.dataset.lng};
+let f=$('#prof');if(f)f.remove();f=E('form');f.id='prof';f.hidden=!showProfile;if(w.photo){const im=E('img','','av');im.src=w.photo;im.alt='Your photo';f.append(im)}
+const l1=E('label','Profile photo'),file=E('input');file.type='file';file.accept='image/*';l1.append(file);const l2=E('label','Skills'),sk=E('input');sk.name='skill';sk.maxLength=60;sk.value=w.skill=='-'?'':w.skill;sk.required=true;l2.append(sk);const area=E('input');area.name='area';area.required=true;const l3=E('label','Location');l3.append(area);area.maxLength=60;area.value=w.area;
+f.append(l1,l2,l3,locate(f),' ',E('button','Save profile','txt'));box.after(f);
+f.onsubmit=async e=>{e.preventDefault();const p={skill:sk.value,area:area.value,lat:f.dataset.lat,lng:f.dataset.lng};
 try{if(file.files[0]){const im=await createImageBitmap(file.files[0]),c=E('canvas'),n=Math.min(im.width,im.height);c.width=c.height=200;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,200,200);p.photo=c.toDataURL('image/jpeg',.8)}}catch(x){return toast('Could not read that photo.')}
-if(await send('save',p,'Profile saved'))profile('Profile saved.')};sync()};
-const endBase=$('#out').onclick;for(const id of ['out','forget']){const h=$('#'+id).onclick;$('#'+id).onclick=async e=>{await h(e);setTimeout(()=>{const f=$('#prof');f&&f.remove();sync()},800)}}
+if(await send('save',p,'Profile saved')){await profile('Profile saved.');const n=await api('my_profile',{p_token:token});if(n&&n.area!==p.area)toast('Location was not changed by the server.')}};sync()};
+for(const id of ['out','forget']){const h=$('#'+id).onclick;$('#'+id).onclick=async e=>{await h(e);setTimeout(()=>{const f=$('#prof');f&&f.remove();sync()},800)}}
 if(token)run(()=>profile('You are logged in.'));
 </script>
 <script>
@@ -277,13 +238,13 @@ try{inner();const q=$('#q').value.toLowerCase();jobs.filter(j=>(j.t+' '+j.a).toL
 d.append([catOf(j),j.employer,j.posted&&'Posted '+new Date(j.posted).toLocaleDateString('en-IN'),j.stars?'Completed':j.applied?'Applied':live?(j.open?'Open':'Applicant received'):''].filter(Boolean).join(' · '));
 if(j.description)d.append(E('br'),j.description);
 const on=saved().includes(key(j)),b=E('button',on?'Saved':'Save','txt heart'+(on?' on':'')+(popKey==key(j)?' pop':''));b.setAttribute('aria-pressed',on);b.onclick=()=>{popKey=on?'':key(j);if(!on)fly(b);try{save('saved',on?saved().filter(k=>k!=key(j)):[...saved(),key(j)]);draw()}catch(e){toast('Could not save. Try again.')}};d.append(E('br'),b);
-if(j.mine&&j.open){const x=E('button','Edit','txt');x.onclick=()=>{for(const [n,val] of Object.entries({t:j.t,a:j.a,w:j.w,address:j.address,category:j.category,description:j.description}))pf.elements[n].value=val;pf.dataset.edit=j.id;pf.scrollIntoView()};d.append(' ',x)}
+if(j.mine&&j.open){const x=E('button','Edit','txt');x.onclick=()=>{for(const [n,val] of Object.entries({t:j.t,a:j.a,w:j.w,address:j.address,category:j.category,description:j.description}))pf.elements[n].value=val;pf.dataset.edit=j.id;location.hash='#post'};d.append(' ',x)}
 $('#list').children[i].append(d)})}finally{jobs=all;popKey=''}};
 for(const [n,label,html] of [['category','Category','<select name="category">'+OPTS+'</select>'],['description','Work description','<textarea name="description" maxlength="300"></textarea>']]){const l=E('label',label);l.insertAdjacentHTML('beforeend',html);pf.insertBefore(l,pf.querySelector('button'))}
 const post=pf.onsubmit;pf.onsubmit=async e=>{if(!pf.dataset.edit)return post(e);e.preventDefault();if(await send('edit',{...Object.fromEntries(new FormData(pf)),id:pf.dataset.edit},'Listing updated')){delete pf.dataset.edit;pf.reset()}};
-const rawApi=api;api=async(fn,body)=>{const d=await rawApi(fn,body);if(fn=='register_worker'&&d&&d.token)await rawApi('set_role',{p_token:d.token,p_role:$('#jf').elements.role.value});if(d&&d.error=='role')toast('Your account type cannot do that.');return d};
+const rawApi=api;api=async(fn,body)=>{const d=await rawApi(fn,body);if(d&&d.error=='role')toast('Your account type cannot do that.');return d};
 $('#fc').onchange=$('#fw').oninput=$('#fv').onchange=()=>{shown=10;draw()};
-const find=()=>$('#jobs').scrollIntoView();
+const find=()=>location.hash='#jobs';
 $('#hs').onsubmit=e=>{e.preventDefault();$('#q').value=e.target.querySelector('input').value;draw();find()};
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{$('#fc').value=b.dataset.cat;draw();find()});
 draw();
@@ -296,7 +257,7 @@ const wait_ms=ms=>new Promise(r=>setTimeout(r,ms));
 const drawSent=draw;draw=()=>{drawSent();$('#list').querySelectorAll('li').forEach(li=>{const b=li.querySelector('button.txt:not(.del):not(.heart)');if(!b||b.dataset.wired)return;b.dataset.wired=1;const run=b.onclick;
 b.onclick=async e=>{if(b.disabled)return;if(!live){fly(b);return run(e)}
 const id=shownJobs[[...li.parentNode.children].indexOf(li)];if(!id)return;b.disabled=true;b.textContent='Sending\u2026';
-const okay=await send('apply',{id},'Demo: application saved in this browser.',async()=>{b.textContent='Sent \u2713';fly(b);await wait_ms(900)});
+const okay=await send('apply',{id},'Application sent',async()=>{b.textContent='Sent \u2713';fly(b);await wait_ms(900)});
 if(!okay){b.disabled=false;b.textContent='Apply'}}});
 shownJobs=visible().map(j=>j.id)};
 let shownJobs=[];
@@ -324,21 +285,197 @@ const seen=new Set();const bo=new IntersectionObserver(es=>{es.forEach(x=>x.isIn
 draw();sync();
 </script>
 <script>
-// Find a worker: every registered worker is listed
-for(const [m,name,skill,area,rating] of [['9000000001','Imran (demo)','Plumber','Koramangala',4.8],['9000000002','Meena (demo)','Electrician','Hebbal',4.6],['9000000003','Suresh (demo)','Plumber','Jayanagar',4.3],['9000000004','Lakshmi (demo)','Gardener','Indiranagar',4.9]])db.users[m]=db.users[m]||{role:'worker',name,skill,area,rating};
-function workers(){const q=$('#wq').value.trim().toLowerCase(),L=$('#wl');L.textContent='';
-for(const [m,u] of Object.entries(db.users)){if(!(u.role=='worker'||u.listed)||!(u.skill+' '+u.area).toLowerCase().includes(q))continue;const li=E('li'),b=E('button','Show number','txt');b.type='button';b.onclick=()=>b.textContent=m;li.append(E('span',`${u.name}, ${u.skill}, ${u.area}. Rating: ${u.rating||'new'}`),b);L.append(li)}
-if(!L.children.length)L.append(E('li','No worker found. Try another skill or area.'))}
-$('#wq').oninput=workers;addEventListener('db',workers);workers();
+// Find a worker: from the database
+let people=[];
+const WORDS={Construction:/construct|mason/i,Painting:/paint/i,Electrical:/electric/i,Plumbing:/plumb/i,Gardening:/garden/i,Loading:/load/i};
+function workers(note){const q=$('#wq').value.trim().toLowerCase(),a=$('#wa').value.trim().toLowerCase(),c=$('#wc').value,L=$('#wl');L.textContent='';
+for(const u of people){if(!u.skill||u.skill=='-'||!u.skill.toLowerCase().includes(q)||!u.area.toLowerCase().includes(a)||(c&&!WORDS[c].test(u.skill)))continue;const li=E('li'),b=E('button','Show number','txt');b.type='button';b.onclick=()=>b.textContent=u.mobile;li.append(E('span',`${u.name}, ${u.skill}, ${u.area}. Rating: ${u.rating||'new'}`),b);L.append(li)}
+if(!L.children.length)L.append(E('li',typeof note=='string'?note:'No worker found. Try another skill or area.'))}
+async function loadWorkers(){people=[];if(!token)return workers('Please log in to see workers.');try{const d=await api('list_workers',{p_token:token});people=Array.isArray(d)?d:[];workers()}catch(e){workers('Could not reach the server.')}}
+$('#wa').oninput=$('#wc').onchange=workers;
+$('#wq').oninput=workers;
 </script>
 <script>
 // After login: find a job or find a worker
-const choose=E('div'),bj=E('button','Find a job','txt'),bh=E('button','Find a worker','txt');
+const choose=E('div'),bj=E('button','Worker Profile','txt'),bh=E('button','Find a Worker','txt');
 choose.id='choose';bj.type=bh.type='button';choose.append(E('p','What do you want to do?'),bj,bh);$('#who').after(choose);
-function pick(role,target){const u=db.users[token];if(!u)return;if(u.role=='worker')u.listed=true;u.role=role;keepDb();sync();$('#workers').hidden=target!='#workers';$(target).scrollIntoView()}
-bj.onclick=()=>pick('worker','#jobs');bh.onclick=()=>pick('employer','#workers');
+bj.onclick=()=>{showProfile=true;const f=$('#prof');if(f){f.hidden=false;f.scrollIntoView()}};
+bh.onclick=()=>location.hash='#workers';
 let was=!!token;
-function check(){const inside=!$('#me').hidden;if(inside){$('#acct').textContent='My account';if(!was)$('#join').scrollIntoView();was=true}else if(!token){$('#acct').textContent='Log in / Register';$('#workers').hidden=true;was=false}}
+function check(){const inside=!$('#me').hidden;if(inside){$('#acct').textContent='My account';if(!was)location.hash='#join';was=true}else if(!token){$('#acct').textContent='Log in / Register';$('#workers').hidden=true;was=false}}
 new MutationObserver(check).observe($('#me').parentNode,{subtree:true,attributes:true,attributeFilter:['hidden']});check();
+</script>
+<script>
+// Separate pages
+const PAGES=['join','post','jobs','workers'];
+function route(){const h=location.hash.slice(1),page=PAGES.includes(h)?h:'home';document.body.dataset.page=page;
+document.querySelectorAll('body>header,body>section,body>div.g:not(#grid)').forEach(e=>{e.classList.toggle('off',page=='home'?PAGES.includes(e.id):e.id!=page);e.style.opacity=''});
+if(page=='workers'){$('#workers').hidden=false;loadWorkers()}scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+// ID proof is needed before posting a job
+const proof=E('div');proof.innerHTML='<label>ID proof type<select id="idt"><option value="Voter ID">Voter ID</option><option value="Worker card">Worker card (e-Shram / labour card)</option><option value="Driving licence">Driving licence</option><option value="Masked Aadhaar">Masked Aadhaar</option></select></label><label>Photo of your ID<input id="idf" type="file" accept="image/*"></label><p class="s">If you use Aadhaar, hide the first 8 digits.</p>';
+pf.insertBefore(proof,pf.querySelector('button'));
+const postJob=pf.onsubmit;pf.onsubmit=async e=>{e.preventDefault();if(!token){toast('Please log in first.');location.hash='#join';return}
+if(pf.dataset.edit)return postJob(e);
+try{const file=$('#idf').files[0];
+if(file){const im=await createImageBitmap(file),k=Math.min(1,900/Math.max(im.width,im.height)),c=E('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+const d=await api('save_proof',{p_token:token,p_type:$('#idt').value,p_img:c.toDataURL('image/jpeg',.6)});if(d.error)return toast(d.error=='login'?'Please log in first.':'Could not upload the ID. Try again.')}
+else if(await api('has_proof',{p_token:token})!==true)return toast('Add a photo of your ID proof.');
+await postJob(e)}catch(x){toast('Could not upload the ID. Try again.')}};
+</script>
+<script>
+const TR=Object.fromEntries(`Jobs|ಕೆಲಸಗಳು|काम
+Post a job|ಕೆಲಸ ಪ್ರಕಟಿಸಿ|काम पोस्ट करें
+Log in / Register|ಲಾಗಿನ್ / ನೋಂದಣಿ|लॉग इन / पंजीकरण
+My account|ನನ್ನ ಖಾತೆ|मेरा खाता
+Theme|ಥೀಮ್|थीम
+Find daily work near you.|ನಿಮ್ಮ ಹತ್ತಿರ ದಿನಗೂಲಿ ಕೆಲಸ ಹುಡುಕಿ.|अपने पास दिहाड़ी काम खोजें।
+See local jobs that match your skill, with the day’s wage shown up front.|ನಿಮ್ಮ ಕೌಶಲ್ಯದ ಸ್ಥಳೀಯ ಕೆಲಸಗಳು, ದಿನದ ಕೂಲಿಯೊಂದಿಗೆ.|अपने हुनर के काम देखें, दिन की मज़दूरी के साथ।
+Search|ಹುಡುಕಿ|खोजें
+Find work|ಕೆಲಸ ಹುಡುಕಿ|काम खोजें
+Popular work|ಜನಪ್ರಿಯ ಕೆಲಸಗಳು|लोकप्रिय काम
+Construction|ನಿರ್ಮಾಣ|निर्माण
+Painting|ಬಣ್ಣ ಬಳಿಯುವುದು|पेंटिंग
+Electrical|ವಿದ್ಯುತ್ ಕೆಲಸ|बिजली का काम
+Plumbing|ಪ್ಲಂಬಿಂಗ್|प्लंबिंग
+Gardening|ತೋಟಗಾರಿಕೆ|बागवानी
+Loading|ಲೋಡಿಂಗ್|लोडिंग
+Jobs near you|ಹತ್ತಿರದ ಕೆಲಸಗಳು|आपके पास के काम
+Register as a worker|ಕೆಲಸಗಾರರಾಗಿ ನೋಂದಾಯಿಸಿ|कामगार के रूप में पंजीकरण
+Mobile number (10 digits)|ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿ)|मोबाइल नंबर (10 अंक)
+6-digit PIN|6 ಅಂಕಿಯ ಪಿನ್|6 अंकों का पिन
+Choose a 6-digit PIN|6 ಅಂಕಿಯ ಪಿನ್ ಆರಿಸಿ|6 अंकों का पिन चुनें
+Log in|ಲಾಗಿನ್|लॉग इन
+Log out|ಲಾಗ್ ಔಟ್|लॉग आउट
+New here? Register|ಹೊಸಬರೇ? ನೋಂದಾಯಿಸಿ|नए हैं? पंजीकरण करें
+Register|ನೋಂದಾಯಿಸಿ|पंजीकरण करें
+Name|ಹೆಸರು|नाम
+Skill|ಕೌಶಲ್ಯ|हुनर
+Area|ಪ್ರದೇಶ|इलाका
+I am a|ನಾನು|मैं हूँ
+Worker|ಕೆಲಸಗಾರ|कामगार
+Employer|ಮಾಲೀಕ|मालिक
+OTP sent to your mobile|ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕಳುಹಿಸಿದ OTP|आपके मोबाइल पर भेजा OTP
+Enter the OTP and press Register.|OTP ನಮೂದಿಸಿ ನೋಂದಾಯಿಸಿ ಒತ್ತಿ.|OTP डालें और पंजीकरण दबाएँ।
+ID proof type|ಗುರುತಿನ ಚೀಟಿ ವಿಧ|पहचान पत्र का प्रकार
+Photo of your ID|ಗುರುತಿನ ಚೀಟಿಯ ಫೋಟೋ|अपने पहचान पत्र की फोटो
+Work needed|ಬೇಕಾದ ಕೆಲಸ|कौन सा काम चाहिए
+Daily wage (₹)|ದಿನದ ಕೂಲಿ (₹)|दिन की मज़दूरी (₹)
+Post job|ಪ್ರಕಟಿಸಿ|पोस्ट करें
+Apply|ಅರ್ಜಿ ಹಾಕಿ|आवेदन करें
+Save|ಉಳಿಸಿ|सहेजें
+All jobs|ಎಲ್ಲಾ ಕೆಲಸ|सभी काम
+Find a job|ಕೆಲಸ ಹುಡುಕಿ|काम ढूँढें
+Find a worker|ಕೆಲಸಗಾರರನ್ನು ಹುಡುಕಿ|कामगार ढूँढें
+What do you want to do?|ನೀವು ಏನು ಮಾಡಬೇಕು?|आप क्या करना चाहते हैं?`.split('\n').map(l=>{const [e,k,h]=l.split('|');return[e,[k,h]]}));
+for(const l of `Your account=ನಿಮ್ಮ ಖಾತೆ
+Worker Profile=ಕೆಲಸಗಾರರ ಪ್ರೊಫೈಲ್
+Find a Worker=ಕೆಲಸಗಾರರನ್ನು ಹುಡುಕಿ
+How KamSetu works=KamSetu ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ
+Add your name and area. Add skills later in your worker profile.=ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಪ್ರದೇಶ ಸೇರಿಸಿ. ಕೌಶಲ್ಯಗಳನ್ನು ನಂತರ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಸೇರಿಸಿ.
+Pick a job=ಕೆಲಸ ಆರಿಸಿ
+Compare the place and daily wage, then apply.=ಸ್ಥಳ ಮತ್ತು ಕೂಲಿ ಹೋಲಿಸಿ ಅರ್ಜಿ ಹಾಕಿ.
+Go to work=ಕೆಲಸಕ್ಕೆ ಹೋಗಿ
+The employer sees your number and contacts you.=ಮಾಲೀಕರು ನಿಮ್ಮ ಸಂಖ್ಯೆ ನೋಡಿ ಸಂಪರ್ಕಿಸುತ್ತಾರೆ.
+Search for the work you need, like plumber or painter.=ಪ್ಲಂಬರ್ ಅಥವಾ ಪೇಂಟರ್‌ನಂತಹ ಕೆಲಸ ಹುಡುಕಿ.
+Category=ವರ್ಗ
+All categories=ಎಲ್ಲಾ ವರ್ಗಗಳು
+Location=ಸ್ಥಳ
+Skills=ಕೌಶಲ್ಯಗಳು
+Other=ಇತರೆ
+Search by skill or area=ಕೌಶಲ್ಯ ಅಥವಾ ಪ್ರದೇಶದಿಂದ ಹುಡುಕಿ
+Your area or skill=ನಿಮ್ಮ ಪ್ರದೇಶ ಅಥವಾ ಕೌಶಲ್ಯ
+Area or skill=ಪ್ರದೇಶ ಅಥವಾ ಕೌಶಲ್ಯ
+Minimum daily wage=ಕನಿಷ್ಠ ದಿನಗೂಲಿ
+Minimum ₹ a day=ದಿನಕ್ಕೆ ಕನಿಷ್ಠ ₹
+Applied=ಅರ್ಜಿ ಹಾಕಿದವು
+Saved=ಉಳಿಸಿದವು
+My listings=ನನ್ನ ಪ್ರಕಟಣೆಗಳು
+Show more=ಇನ್ನಷ್ಟು ತೋರಿಸಿ
+No jobs to show. Search another skill or area, or=ಕೆಲಸಗಳಿಲ್ಲ. ಬೇರೆಯದನ್ನು ಹುಡುಕಿ, ಅಥವಾ
+post a job=ಕೆಲಸ ಪ್ರಕಟಿಸಿ
+Clear search=ಹುಡುಕಾಟ ಅಳಿಸಿ
+Previous=ಹಿಂದಿನದು
+Next=ಮುಂದಿನದು
+Why KamSetu=KamSetu ಏಕೆ
+Wage shown first=ಮೊದಲು ಕೂಲಿ
+See the daily pay before you apply.=ಅರ್ಜಿಗೂ ಮೊದಲು ದಿನದ ಕೂಲಿ ನೋಡಿ.
+Private addresses=ಖಾಸಗಿ ವಿಳಾಸ
+Only the worker who applies sees the full address.=ಅರ್ಜಿ ಹಾಕಿದವರಿಗೆ ಮಾತ್ರ ಪೂರ್ಣ ವಿಳಾಸ ಕಾಣುತ್ತದೆ.
+Ratings after work=ಕೆಲಸದ ನಂತರ ರೇಟಿಂಗ್
+Employers rate finished jobs.=ಮುಗಿದ ಕೆಲಸಕ್ಕೆ ಮಾಲೀಕರು ರೇಟಿಂಗ್ ನೀಡುತ್ತಾರೆ.
+Local matching=ಸ್ಥಳೀಯ ಹೊಂದಾಣಿಕೆ
+Jobs that fit your skill and distance come first.=ನಿಮ್ಮ ಕೌಶಲ್ಯ ಮತ್ತು ದೂರಕ್ಕೆ ಹೊಂದುವ ಕೆಲಸಗಳು ಮೊದಲು.
+Need workers?=ಕೆಲಸಗಾರರು ಬೇಕೇ?
+Post your job and find local help.=ಕೆಲಸ ಪ್ರಕಟಿಸಿ ಸ್ಥಳೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ.
+Full address (shown only to the worker who applies)=ಪೂರ್ಣ ವಿಳಾಸ (ಅರ್ಜಿ ಹಾಕಿದವರಿಗೆ ಮಾತ್ರ)
+Use my location=ನನ್ನ ಸ್ಥಳ ಬಳಸಿ
+Work description=ಕೆಲಸದ ವಿವರಣೆ
+Voter ID=ಮತದಾರರ ಚೀಟಿ
+Worker card (e-Shram / labour card)=ಕಾರ್ಮಿಕ ಚೀಟಿ (e-Shram)
+Driving licence=ಚಾಲನಾ ಪರವಾನಗಿ
+Masked Aadhaar=ಮರೆಮಾಡಿದ ಆಧಾರ್
+If you use Aadhaar, hide the first 8 digits.=ಆಧಾರ್ ಬಳಸಿದರೆ ಮೊದಲ 8 ಅಂಕಿ ಮರೆಮಾಡಿ.
+I have an account=ನನಗೆ ಖಾತೆ ಇದೆ
+Remove my details=ನನ್ನ ವಿವರ ಅಳಿಸಿ
+Work connects opportunities.=ಕೆಲಸವು ಅವಕಾಶಗಳನ್ನು ಬೆಸೆಯುತ್ತದೆ.
+Hire=ನೇಮಿಸಿ
+Account=ಖಾತೆ
+Language=ಭಾಷೆ
+Profile photo=ಪ್ರೊಫೈಲ್ ಫೋಟೋ
+Your photo=ನಿಮ್ಮ ಫೋಟೋ
+Save profile=ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ
+Profile saved=ಪ್ರೊಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ
+Profile saved.=ಪ್ರೊಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ.
+Location was not changed by the server.=ಸರ್ವರ್ ಸ್ಥಳವನ್ನು ಬದಲಿಸಲಿಲ್ಲ.
+Show number=ಸಂಖ್ಯೆ ತೋರಿಸಿ
+No worker found. Try another skill or area.=ಕೆಲಸಗಾರರು ಸಿಗಲಿಲ್ಲ. ಬೇರೆಯದನ್ನು ಪ್ರಯತ್ನಿಸಿ.
+Please log in to see workers.=ಕೆಲಸಗಾರರನ್ನು ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ.
+Please log in.=ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.
+Please log in first.=ಮೊದಲು ಲಾಗಿನ್ ಮಾಡಿ.
+Please wait…=ದಯವಿಟ್ಟು ಕಾಯಿರಿ…
+You are logged in.=ನೀವು ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ.
+Logged out.=ಲಾಗ್ ಔಟ್ ಆಗಿದೆ.
+Registration complete.=ನೋಂದಣಿ ಪೂರ್ಣಗೊಂಡಿದೆ.
+Your account was deleted.=ನಿಮ್ಮ ಖಾತೆ ಅಳಿಸಲಾಗಿದೆ.
+One account per mobile number.=ಒಂದು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಒಂದು ಖಾತೆ.
+Log in with your mobile number and PIN.=ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಿನ್‌ನಿಂದ ಲಾಗಿನ್ ಮಾಡಿ.
+Could not reach the server. Try again.=ಸರ್ವರ್ ಸಂಪರ್ಕವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+Could not reach the server.=ಸರ್ವರ್ ಸಂಪರ್ಕವಾಗಲಿಲ್ಲ.
+This number is already registered. Please log in.=ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ. ಲಾಗಿನ್ ಮಾಡಿ.
+Wrong mobile number or PIN.=ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಿನ್ ತಪ್ಪಾಗಿದೆ.
+Too many wrong PINs. Try again in 15 minutes.=ಹಲವು ತಪ್ಪು ಪಿನ್. 15 ನಿಮಿಷದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.
+Check your details and try again.=ವಿವರ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+Too many attempts. Please try later.=ಹಲವು ಪ್ರಯತ್ನಗಳು. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.
+Please verify the OTP.=OTP ಪರಿಶೀಲಿಸಿ.
+Could not send OTP. Try again.=OTP ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ.
+Wrong or expired OTP.=OTP ತಪ್ಪು ಅಥವಾ ಅವಧಿ ಮುಗಿದಿದೆ.
+Please fill in this field.=ಈ ಕ್ಷೇತ್ರ ಭರ್ತಿ ಮಾಡಿ.
+Job posted=ಕೆಲಸ ಪ್ರಕಟವಾಗಿದೆ
+Job deleted=ಕೆಲಸ ಅಳಿಸಲಾಗಿದೆ
+Listing updated=ಪ್ರಕಟಣೆ ನವೀಕರಿಸಲಾಗಿದೆ
+Application sent=ಅರ್ಜಿ ಕಳುಹಿಸಲಾಗಿದೆ
+Rating saved=ರೇಟಿಂಗ್ ಉಳಿಸಲಾಗಿದೆ
+Delete=ಅಳಿಸಿ
+Edit=ತಿದ್ದಿ
+Open=ತೆರೆದಿದೆ
+Completed=ಪೂರ್ಣಗೊಂಡಿದೆ
+Applicant received=ಅರ್ಜಿದಾರರು ಬಂದಿದ್ದಾರೆ
+Open map=ನಕ್ಷೆ ತೆರೆಯಿರಿ
+Work finished? Rate:=ಕೆಲಸ ಮುಗಿಯಿತೇ? ರೇಟಿಂಗ್ ನೀಡಿ:
+Sending…=ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…
+Sent ✓=ಕಳುಹಿಸಲಾಗಿದೆ ✓
+Could not do that.=ಅದು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+Could not post. Add the address.=ವಿಳಾಸ ಸೇರಿಸಿ.
+Add a photo of your ID proof.=ಗುರುತಿನ ಚೀಟಿಯ ಫೋಟೋ ಸೇರಿಸಿ.`.split('\n')){const [e,k]=l.split('=');TR[e]=[k,(TR[e]||[])[1]]}
+let L=0;try{L=+localStorage.lang||0}catch(e){}
+const tr=v=>{const k=v.trim();if(!L)return v;if(TR[k]&&TR[k][L-1])return v.replace(k,()=>TR[k][L-1]);if(L==1)for(const [r,t] of PAT)v=v.replace(r,t);return v};
+const PAT=[[/₹(\d+) a day/g,'ದಿನಕ್ಕೆ ₹$1'],[/Rating: new/g,'ರೇಟಿಂಗ್: ಹೊಸದು'],[/Rating:/g,'ರೇಟಿಂಗ್:'],[/\((\d+) rated jobs\)/,'($1 ರೇಟ್ ಮಾಡಿದ ಕೆಲಸಗಳು)'],[/jobs listed\./,'ಕೆಲಸಗಳು ಪಟ್ಟಿಯಲ್ಲಿವೆ.'],[/Matches your skill/,'ನಿಮ್ಮ ಕೌಶಲ್ಯಕ್ಕೆ ಹೊಂದುತ್ತದೆ'],[/About (\d+) km away/,'ಸುಮಾರು $1 ಕಿ.ಮೀ ದೂರ'],[/Under 1 km away/,'1 ಕಿ.ಮೀ ಒಳಗೆ'],[/Posted /,'ಪ್ರಕಟಣೆ: '],[/Employer:/,'ಮಾಲೀಕ:'],[/Photo:/,'ಫೋಟೋ:']];
+function paint(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest('script,#lang'))continue;if(n.nodeValue!==n._o)n._e=n.nodeValue;const o=tr(n._e);n._o=o;if(n.nodeValue!==o)n.nodeValue=o}
+for(const e of document.querySelectorAll('[placeholder],[aria-label],[alt]'))for(const a of ['placeholder','aria-label','alt']){if(!e.hasAttribute(a))continue;const k='_'+a,c=e.getAttribute(a);e[k]=e[k]||{};if(c!==e[k].o)e[k].en=c;e[k].o=tr(e[k].en);if(c!==e[k].o)e.setAttribute(a,e[k].o)}}
+document.addEventListener('invalid',e=>{const i=e.target;i.setCustomValidity('');if(L)i.setCustomValidity(tr(i.validity.valueMissing?'Please fill in this field.':'Check your details and try again.'))},true);
+['input','change'].forEach(t=>document.addEventListener(t,e=>e.target.setCustomValidity&&e.target.setCustomValidity('')));
+const mo=new MutationObserver(paint);mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+const lang=document.querySelector('#lang');lang.value=L;lang.onchange=()=>{L=+lang.value;try{localStorage.lang=L}catch(e){}document.documentElement.lang=['en','kn','hi'][L];paint()};lang.onchange();
 </script>
 </body></html>
