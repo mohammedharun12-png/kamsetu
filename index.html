@@ -302,7 +302,7 @@ choose.id='choose';bj.type=bh.type='button';choose.append(E('p','What do you wan
 bj.onclick=()=>{showProfile=true;const f=$('#prof');if(f){f.hidden=false;f.scrollIntoView()}};
 bh.onclick=()=>location.hash='#workers';
 let was=!!token;
-function check(){const inside=!$('#me').hidden;if(inside){$('#acct').textContent='My account';if(!was)location.hash='#join';was=true}else if(!token){$('#acct').textContent='Log in / Register';$('#workers').hidden=true;was=false}}
+function check(){const inside=!$('#me').hidden;if(inside){$('#acct').textContent='My account';if(!was)location.hash='#home';was=true}else if(!token){$('#acct').textContent='Log in / Register';$('#workers').hidden=true;was=false}}
 new MutationObserver(check).observe($('#me').parentNode,{subtree:true,attributes:true,attributeFilter:['hidden']});check();
 </script>
 <script>
@@ -477,5 +477,65 @@ document.addEventListener('invalid',e=>{const i=e.target;i.setCustomValidity('')
 ['input','change'].forEach(t=>document.addEventListener(t,e=>e.target.setCustomValidity&&e.target.setCustomValidity('')));
 const mo=new MutationObserver(paint);mo.observe(document.body,{subtree:true,childList:true,characterData:true});
 const lang=document.querySelector('#lang');lang.value=L;lang.onchange=()=>{L=+lang.value;try{localStorage.lang=L}catch(e){}document.documentElement.lang=['en','kn','hi'][L];paint()};lang.onchange();
+</script>
+<style>
+nav.g{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-inline:var(--side)}
+#links{order:3;width:100%;display:flex;gap:20px;overflow-x:auto;white-space:nowrap}
+#links a{margin:0;padding:8px 0}
+nav.g>div:not(#links){order:4;width:100%;display:flex;gap:12px;align-items:center}
+nav #lang,nav #theme{margin:0!important}
+#pbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:var(--card) center/cover;color:var(--ink);font:700 1.1rem Manrope,sans-serif;cursor:pointer;margin-left:auto}
+body.in #acct,body.in nav.g>div:not(#links){display:none}
+body:not(.in) #pbtn{display:none}
+@media(min-width:701px){#links{order:0;width:auto;margin-left:auto}nav.g>div:not(#links){order:0;width:auto}#pbtn{margin:0}}
+#menu{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:16px;z-index:20;width:min(260px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--dark);border:1px solid var(--edge);border-radius:16px;padding:8px;box-shadow:0 12px 32px #0008}
+#menu button{display:block;width:100%;min-height:48px;padding:8px 16px;text-align:left;background:none;border:0;border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}
+#menu button:hover{background:var(--card)}
+dialog{margin:auto;width:min(340px,calc(100vw - 32px));padding:24px;background:var(--dark);color:var(--ink);border:1px solid var(--edge);border-radius:24px}
+dialog::backdrop{background:#000a}
+dialog h3{margin-bottom:16px}
+dialog .txt,dialog select,#auth .txt,#jf .txt,#prof .txt{display:block;width:100%!important;margin:0 0 12px!important}
+#choose,#out{display:none}
+</style>
+<script>
+(()=>{
+for(const l of `Worker profile=ಕೆಲಸಗಾರರ ಪ್ರೊಫೈಲ್
+My applications=ನನ್ನ ಅರ್ಜಿಗಳು
+Saved jobs=ಉಳಿಸಿದ ಕೆಲಸಗಳು
+Settings=ಸೆಟ್ಟಿಂಗ್ಸ್
+Help=ಸಹಾಯ
+Close=ಮುಚ್ಚಿ
+My profile=ನನ್ನ ಪ್ರೊಫೈಲ್
+Delete your account? This cannot be undone.=ನಿಮ್ಮ ಖಾತೆ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗದು.`.split('\n')){const [e,k]=l.split('=');TR[e]=[k]}
+const nav=$('nav'),links=E('div'),p=E('button'),menu=E('div'),dlg=E('dialog');
+links.id='links';links.append(...nav.querySelectorAll('a'));
+p.id='pbtn';p.type='button';p.setAttribute('aria-label','My profile');p.setAttribute('aria-expanded',false);
+nav.append(p,links);menu.id='menu';menu.hidden=true;
+const shut=()=>{menu.hidden=true;p.setAttribute('aria-expanded',false)};
+const item=(text,fn,box=menu)=>{const b=E('button',text,box==menu?'':'txt');b.type='button';b.onclick=e=>{shut();fn(e)};box.append(b)};
+const jobsView=v=>{$(`#tabs [data-v="${v}"]`).click();location.hash='#jobs'};
+item('Worker profile',()=>{showProfile=true;const f=$('#prof');if(f)f.hidden=false;location.hash='#join'});
+item('My applications',()=>jobsView('applied'));
+item('Saved jobs',()=>jobsView('saved'));
+item('My listings',()=>jobsView('mine'));
+item('Settings',()=>dlg.showModal());
+item('Help',()=>{location.hash='#home';setTimeout(()=>$('#how').scrollIntoView(),50)});
+item('Log out',()=>{$('#out').click();location.hash='#home'});
+dlg.append(E('h3','Settings'));
+const home=$('#lang').parentNode,lang=$('#lang'),theme=$('#theme'),slot=E('div');dlg.append(slot,$('#forget'));
+item('Close',()=>dlg.close(),dlg);
+document.body.append(menu,dlg);
+p.onclick=()=>{menu.hidden=!menu.hidden;p.setAttribute('aria-expanded',!menu.hidden)};
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!=p)shut()});
+addEventListener('hashchange',shut);
+document.addEventListener('click',e=>{if(e.target.id=='forget'){if(!confirm(tr('Delete your account? This cannot be undone.'))){e.stopImmediatePropagation();e.preventDefault()}else{dlg.close();location.hash='#home'}}},true);
+let state;
+function look(){const on=!!token;
+if(on!==state){state=on;document.body.classList.toggle('in',on);if(on)slot.append(lang,theme);else{home.append(lang,theme);shut();dlg.close()}}
+const img=$('#prof img'),ch=img?'':($('#who').textContent.trim()[0]||'👤').toUpperCase(),bg=img?`url("${img.src}")`:'';
+if(p.textContent!==ch)p.textContent=ch;if(p.dataset.bg!==bg){p.dataset.bg=bg;p.style.backgroundImage=bg}}
+new MutationObserver(look).observe($('#join'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+look();paint();
+})();
 </script>
 </body></html>
